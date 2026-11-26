@@ -15,7 +15,12 @@
       t.src=v;s=b.getElementsByTagName(e)[0];
       s.parentNode.insertBefore(t,s)}(window, document,'script',
       'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '2133459187228117');
+      const metaPixelId = '2133459187228117';
+      if (window.location.pathname.replace(/\/$/, '') === '/thank-you') {
+        // Purchase is sent explicitly with its amount on the Razorpay return page.
+        fbq('set', 'autoConfig', false, metaPixelId);
+      }
+      fbq('init', metaPixelId);
       fbq('track', 'PageView');
     </script>
   </head>
