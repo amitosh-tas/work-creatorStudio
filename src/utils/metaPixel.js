@@ -16,13 +16,17 @@ export const trackCheckout = () => {
 export const trackPurchase = (amount, paymentId, currency = 'INR') => {
   if (typeof window.fbq !== 'function') return;
 
-  const storageKey = paymentId ? `${purchaseTrackedKey}:${paymentId}` : purchaseTrackedKey;
-  try {
-    const storage = paymentId ? window.localStorage : window.sessionStorage;
-    if (storage.getItem(storageKey)) return;
-    storage.setItem(storageKey, 'true');
-  } catch {
-    // The thank-you page still deduplicates the current history entry.
+  // Without a Razorpay payment ID, the INR thank-you page deduplicates its
+  // own history entry so an earlier visit cannot suppress a new purchase.
+  if (paymentId || currency !== 'INR') {
+    const storageKey = paymentId ? `${purchaseTrackedKey}:${paymentId}` : purchaseTrackedKey;
+    try {
+      const storage = paymentId ? window.localStorage : window.sessionStorage;
+      if (storage.getItem(storageKey)) return;
+      storage.setItem(storageKey, 'true');
+    } catch {
+      // The thank-you page still deduplicates the current history entry.
+    }
   }
 
   const purchase = {
