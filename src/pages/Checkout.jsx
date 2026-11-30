@@ -1,5 +1,6 @@
-import { courseButton, focusOutline, goldButton, usaCoursePrice } from "../components/home/shared"
+import { courseButton, focusOutline, goldButton } from "../components/home/shared"
 import { usaCheckoutUrl } from "@/utils/data"
+import { courseOffers, formatCoursePrice } from "@/utils/pricing"
 
 export default function Checkout() {
   return (
@@ -13,7 +14,7 @@ export default function Checkout() {
           <h2 id="order-summary" className="text-xl font-semibold">Order summary</h2>
           <dl className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-warm-border pb-4">
             <dt>Digital Product Mastery</dt>
-            <dd className="font-semibold">{usaCoursePrice} USD</dd>
+            <dd className="font-semibold">{formatCoursePrice(courseOffers.usa)} {courseOffers.usa.currency}</dd>
           </dl>
           <a href={usaCheckoutUrl} className={`mt-4 w-full ${courseButton} ${goldButton} ${focusOutline}`}>
             Continue to secure payment

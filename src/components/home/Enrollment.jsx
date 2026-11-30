@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react"
 import { Link, useMatch } from "react-router-dom"
-import { coursesPrice } from "@/utils/data"
+import { courseOffers, formatCoursePrice } from "@/utils/pricing"
 import { asset } from "../../utils/asset"
-import { Accordion, CourseLink, featureSplit, focusOutline, Section, SectionHeading, usaCoursePrice } from "./shared"
+import { Accordion, CourseLink, featureSplit, focusOutline, Section, SectionHeading } from "./shared"
 
 const pricingHighlights = [[85, "Lifetime access"], [86, "Beginner Friendly"], [87, "No Coding Required"]]
 const testimonials = [
@@ -50,7 +50,8 @@ export function RazorpayCheckout({ courses = false }) {
 export function Pricing() {
   const usaLanding = useMatch("/digital-product-in-usa")
   const coursesLanding = useMatch("/course")
-  const price = coursesLanding ? coursesPrice : usaLanding ? usaCoursePrice : "Starting at ₹699/-"
+  const offer = coursesLanding ? courseOffers.courses : usaLanding ? courseOffers.usa : courseOffers.india
+  const price = formatCoursePrice(offer)
   return (
     <Section id="pricing">
       <SectionHeading label="Pricing" title="Ready to Turn Your Ideas Into Digital Products?" />
@@ -63,7 +64,7 @@ export function Pricing() {
           <h3 className="mb-2.5 text-3xl font-bold tracking-heading">Description</h3>
           <p className="text-muted">Join the course and learn how to create, launch, and grow a digital product business using beginner-friendly tools like Canva and AI.</p>
           <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-            <strong className="text-xl">{price}</strong>
+            <strong className="text-xl">{offer === courseOffers.india ? `Starting at ${price}/-` : price}</strong>
             <CourseLink />
           </div>
         </div>

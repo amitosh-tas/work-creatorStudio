@@ -1,10 +1,8 @@
 import { trackCheckout } from "@/utils/metaPixel"
-import { lessonSourceKey, usaCheckoutUrl, usaPurchaseAmount } from "@/utils/data"
+import { lessonSourceKey, usaCheckoutUrl } from "@/utils/data"
 import { LoaderCircle } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { useMatch } from "react-router-dom"
-
-export const usaCoursePrice = `$${usaPurchaseAmount.toFixed(2)}`
 
 export const landingContainer = "mx-auto w-full max-w-landing"
 export const featureSplit = "grid items-start gap-5.5 md:grid-cols-2 md:gap-9"

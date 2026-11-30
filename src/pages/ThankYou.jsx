@@ -2,9 +2,8 @@ import { useEffect } from "react"
 import { useMatch } from "react-router-dom"
 import HLSPlayer from "../components/home/HLSPlayer"
 import { trackPurchase } from "@/utils/metaPixel"
-import { usaPurchaseAmount } from "@/utils/data"
+import { courseOffers } from "@/utils/pricing"
 
-const purchaseAmountInr = 699
 const welcomeVideo = "https://content.apisystem.tech/hls/medias/vjZH6eaaO1YqAx3rpmKk/media/transcoded_videos/cts-9d13f67941ab4045_,360,480,720,1080,p.mp4.urlset/master.m3u8"
 const communityInvite = "https://chat.whatsapp.com/Gg5qmBOQoMJ4JCxyIDr6hj?mode=gi_t"
 
@@ -16,7 +15,8 @@ export default function ThankYou() {
     if (typeof window.fbq !== "function") return
 
     const paymentId = new URLSearchParams(window.location.search).get("razorpay_payment_id")
-    trackPurchase(isUsa ? usaPurchaseAmount : purchaseAmountInr, paymentId, isUsa ? "USD" : "INR")
+    const { amount, currency } = isUsa ? courseOffers.usa : courseOffers.india
+    trackPurchase(amount, paymentId, currency)
     window.history.replaceState({ ...window.history.state, testPurchaseTracked: true }, "")
   }, [isUsa])
 
