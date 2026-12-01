@@ -65,7 +65,7 @@ export function SectionHeading({ label, title, description, pill = false, align 
   )
 }
 
-export function CourseLink({ lesson = false, className = "" }) {
+export function CourseLink({ lesson = false, className = "", children = "Join Now" }) {
   const usaPage = useMatch("/digital-product-in-usa/*")
   const usaLesson = useMatch("/unlock-free-lesson-usa")
   const coursesPage = useMatch("/course/*")
@@ -123,7 +123,7 @@ export function CourseLink({ lesson = false, className = "" }) {
         setCheckoutLoading(true)
         trackCheckout()
       }}>
-        {checkoutLoading ? <LoadingLabel>Opening checkout…</LoadingLabel> : "Join Now"}
+        {checkoutLoading ? <LoadingLabel>Opening checkout…</LoadingLabel> : children}
       </a>
     )
   }
@@ -177,7 +177,7 @@ export function CourseLink({ lesson = false, className = "" }) {
           }
         }}
       >
-        {checkoutLoading ? <LoadingLabel>Opening checkout…</LoadingLabel> : "Join Now"}
+        {checkoutLoading ? <LoadingLabel>Opening checkout…</LoadingLabel> : children}
       </button>
       {checkoutMessage && (
         <p role="alert" className="order-last col-span-full mt-2 basis-full text-sm">

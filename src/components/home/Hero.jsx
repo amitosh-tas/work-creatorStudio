@@ -1,3 +1,5 @@
+import { useMatch } from "react-router-dom"
+import { courseOffers, formatCoursePrice } from "@/utils/pricing"
 import { asset } from "../../utils/asset"
 import HLSPlayer from "./HLSPlayer"
 import { CourseLink } from "./shared"
@@ -20,6 +22,9 @@ function CountUp({ value, prefix = "", suffix = "+" }) {
 }
 
 export default function Hero() {
+  const coursesLanding = useMatch("/course")
+  const { india, courses } = courseOffers
+
   return (
     <section className="relative isolate flex min-h-[calc(100dvh-5.5rem-var(--spacing-mobile-page))] flex-col justify-center border-t border-black bg-canvas px-4.5 pt-2.5 pb-6 text-black sm:px-6 md:min-h-[calc(100dvh-6.375rem)] md:pt-11 md:pb-16 lg:py-16" id="home">
       <img className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full w-full object-cover object-top" src="/assets/heroBg.webp" alt="" />
@@ -39,7 +44,14 @@ export default function Hero() {
             inventory, shipping, or coding.
           </p>
           <div className="mt-7.5 hidden flex-wrap gap-x-4 gap-y-3 md:flex lg:ml-1.5 xl:gap-x-8">
-            <CourseLink className="min-w-51.5" />
+            {coursesLanding ? (
+              <CourseLink className="min-w-67.5! gap-3 rounded-control! bg-[#ffca14] bg-none! font-bold! before:hidden">
+                <span>Join Now</span>
+                <span aria-hidden="true">·</span>
+                {india.amount > courses.amount && <s className="text-sm">{formatCoursePrice(india)}</s>}
+                <strong className="text-xl font-extrabold">{formatCoursePrice(courses)}</strong>
+              </CourseLink>
+            ) : <CourseLink className="min-w-51.5" />}
             <CourseLink lesson />
           </div>
         </div>

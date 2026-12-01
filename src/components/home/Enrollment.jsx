@@ -52,21 +52,46 @@ export function Pricing() {
   const coursesLanding = useMatch("/course")
   const offer = coursesLanding ? courseOffers.courses : usaLanding ? courseOffers.usa : courseOffers.india
   const price = formatCoursePrice(offer)
+  const savings = courseOffers.india.amount - offer.amount
+  const cardStyle = coursesLanding ? `${pricingCard} shadow-sm` : pricingCard
   return (
     <Section id="pricing">
       <SectionHeading label="Pricing" title="Ready to Turn Your Ideas Into Digital Products?" />
-      <div className="grid gap-5.5 md:grid-cols-3 md:gap-9.5">
-        <div className={pricingCard}>
-          <h3 className="mb-2.5 text-center text-section-label font-bold">Course Highlights</h3>
-          <ul className="grid gap-3.5 py-2.5 text-muted max-md:mx-auto max-md:w-fit">{pricingHighlights.map(([icon, title]) => <li className="flex items-center gap-3" key={title}><img src={asset(icon)} alt="" width="28" height="28" loading="lazy" />{title}</li>)}</ul>
+      <div className={coursesLanding ? "mx-auto grid max-w-feature-grid gap-4 md:grid-cols-[3fr_5fr]" : "grid gap-5.5 md:grid-cols-3 md:gap-9.5"}>
+        <div className={cardStyle}>
+          <h3 className={coursesLanding ? "mb-2.5 text-xl font-bold" : "mb-2.5 text-center text-section-label font-bold"}>Course Highlights</h3>
+          <ul className={`grid gap-3.5 py-2.5 text-muted ${coursesLanding ? "" : "max-md:mx-auto max-md:w-fit"}`}>{pricingHighlights.map(([icon, title]) => <li className="flex items-center gap-3" key={title}><img src={asset(icon)} alt="" width="28" height="28" loading="lazy" />{title}</li>)}</ul>
         </div>
-        <div className={`${pricingCard} md:col-span-2`}>
-          <h3 className="mb-2.5 text-3xl font-bold tracking-heading">Description</h3>
-          <p className="text-muted">Join the course and learn how to create, launch, and grow a digital product business using beginner-friendly tools like Canva and AI.</p>
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-            <strong className="text-xl">{offer === courseOffers.india ? `Starting at ${price}/-` : price}</strong>
-            <CourseLink />
-          </div>
+        <div className={coursesLanding ? cardStyle : `${cardStyle} md:col-span-2`}>
+          <h3 className={`mb-2.5 font-bold tracking-heading ${coursesLanding ? "text-2xl" : "text-3xl"}`}>Description</h3>
+          {coursesLanding ? (
+            <>
+              <p className="text-muted">Learn to create, launch, and grow a digital product business with Canva and AI.</p>
+              <div className="mt-4 border-t border-soft-border pt-3">
+                {savings > 0 && <p className="mb-1 text-sm font-bold">Special Offer</p>}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {savings > 0 && <s className="font-semibold text-muted">{formatCoursePrice(courseOffers.india)}</s>}
+                    <strong className="text-3xl font-bold tracking-heading">{price}</strong>
+                    {savings > 0 && (
+                      <span className="rounded-lg bg-brand/65 px-2.5 py-1 text-sm font-semibold">
+                        Save {formatCoursePrice({ amount: savings, currency: offer.currency })}
+                      </span>
+                    )}
+                  </div>
+                  <CourseLink className="min-h-11! min-w-0! rounded-control! px-4! py-2!" />
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="text-muted">Join the course and learn how to create, launch, and grow a digital product business using beginner-friendly tools like Canva and AI.</p>
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+                <strong className="text-xl">{offer === courseOffers.india ? `Starting at ${price}/-` : price}</strong>
+                <CourseLink />
+              </div>
+            </>
+          )}
         </div>
       </div>
     </Section>
