@@ -46,7 +46,7 @@ export default function Hero() {
           <div className="mt-7.5 hidden flex-wrap gap-x-4 gap-y-3 md:flex lg:ml-1.5 xl:gap-x-8">
             {coursesLanding ? (
               <CourseLink className="min-w-67.5! gap-3 rounded-control! bg-[#ffca14] bg-none! font-bold! before:hidden">
-                <span>Join Now</span>
+                <span className="text-xl">Join Now</span>
                 <span aria-hidden="true">·</span>
                 {india.amount > courses.amount && <s className="text-sm">{formatCoursePrice(india)}</s>}
                 <strong className="text-xl font-extrabold">{formatCoursePrice(courses)}</strong>
