@@ -1,41 +1,57 @@
-const purchaseTrackedKey = 'creatorstudio:purchase-tracked';
+import { purchaseOffers } from './pricing.js';
+
+const datasetId = import.meta.env.VITE_META_DATASET_ID?.trim();
+let pendingPurchaseId;
+
+export function initializeMetaPixel() {
+  if (!/^\d+$/.test(datasetId ?? '')) return;
+
+  window.fbq?.('set', 'autoConfig', false, datasetId);
+  window.fbq?.('init', datasetId);
+  window.fbq?.('trackSingle', datasetId, 'PageView');
+}
 
 export const trackLead = () => {
-  window.fbq?.('track', 'Lead');
+  if (datasetId) window.fbq?.('trackSingle', datasetId, 'Lead');
 };
 
 export const trackCheckout = () => {
+  if (datasetId) window.fbq?.('trackSingle', datasetId, 'InitiateCheckout');
+};
+
+function rememberPurchase(purchase) {
+  window.history.replaceState({ ...window.history.state, metaPurchase: purchase }, '');
+}
+
+export async function trackPurchase(path) {
+  if (!/^\d+$/.test(datasetId ?? '')) return;
+
+  const { amount, currency } = purchaseOffers[path];
+  const purchase = window.history.state?.metaPurchase ?? { eventId: crypto.randomUUID() };
+  const { eventId } = purchase;
+
+  if (!purchase.pixelSent && typeof window.fbq === 'function') {
+    window.fbq('trackSingle', datasetId, 'Purchase', { value: amount, currency }, { eventID: eventId });
+    purchase.pixelSent = true;
+  }
+  rememberPurchase(purchase);
+
+  if (purchase.serverSent || pendingPurchaseId === eventId) return;
+  pendingPurchaseId = eventId;
   try {
-    window.sessionStorage.removeItem(purchaseTrackedKey);
-  } catch {
-    // Checkout still works when browser storage is unavailable.
-  }
-  window.fbq?.('track', 'InitiateCheckout');
-};
-
-export const trackPurchase = (amount, paymentId, currency = 'INR') => {
-  if (typeof window.fbq !== 'function') return;
-
-  // Without a Razorpay payment ID, the INR thank-you page deduplicates its
-  // own history entry so an earlier visit cannot suppress a new purchase.
-  if (paymentId || currency !== 'INR') {
-    const storageKey = paymentId ? `${purchaseTrackedKey}:${paymentId}` : purchaseTrackedKey;
-    try {
-      const storage = paymentId ? window.localStorage : window.sessionStorage;
-      if (storage.getItem(storageKey)) return;
-      storage.setItem(storageKey, 'true');
-    } catch {
-      // The thank-you page still deduplicates the current history entry.
+    const response = await fetch('/api/meta-purchase', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventId, path }),
+      referrerPolicy: 'origin',
+      keepalive: true,
+    });
+    if (response.ok && window.history.state?.metaPurchase?.eventId === eventId) {
+      rememberPurchase({ ...purchase, serverSent: true });
     }
+  } catch {
+    // A reload can retry the server event with the same ID.
+  } finally {
+    if (pendingPurchaseId === eventId) pendingPurchaseId = undefined;
   }
-
-  const purchase = {
-    value: amount,
-    currency,
-  };
-  if (paymentId) {
-    window.fbq('track', 'Purchase', purchase, { eventID: paymentId });
-  } else {
-    window.fbq('track', 'Purchase', purchase);
-  }
-};
+}

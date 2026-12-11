@@ -4,6 +4,11 @@ export const courseOffers = {
   usa: { amount: 149, currency: "USD" },
 }
 
+export const purchaseOffers = {
+  "/thank-you": courseOffers.india,
+  "/digital-product-in-usa/thank-you": courseOffers.usa,
+}
+
 export function formatCoursePrice({ amount, currency }) {
   const locale = currency === "INR" ? "en-IN" : "en-US"
   return new Intl.NumberFormat(locale, {
