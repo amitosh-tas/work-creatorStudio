@@ -4,7 +4,7 @@ import HLSPlayer from "../components/home/HLSPlayer"
 import { trackPurchase } from "@/utils/metaPixel"
 
 const welcomeVideo = "https://content.apisystem.tech/hls/medias/vjZH6eaaO1YqAx3rpmKk/media/transcoded_videos/cts-9d13f67941ab4045_,360,480,720,1080,p.mp4.urlset/master.m3u8"
-const communityInvite = "https://chat.whatsapp.com/Gg5qmBOQoMJ4JCxyIDr6hj?mode=gi_t"
+const communityInvite = "https://chat.whatsapp.com/GbMTlxolneFL9nKPcgNVl1?s=cl&p=i&iam=2"
 
 export default function ThankYou() {
   const isUsa = Boolean(useMatch("/digital-product-in-usa/thank-you"))
