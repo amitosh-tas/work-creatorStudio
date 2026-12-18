@@ -5,6 +5,7 @@ import HLSPlayer from "../components/home/HLSPlayer"
 import { CourseLink } from "../components/home/shared"
 import { trackLead } from "@/utils/metaPixel"
 import { lessonSourceKey } from "@/utils/data"
+import { communityInvite } from "./ThankYou"
 
 const lessonVideo = "https://content.apisystem.tech/hls/medias/vjZH6eaaO1YqAx3rpmKk/media/transcoded_videos/cts-a72e06a84132e322_,360,480,720,1080,p.mp4.urlset/master.m3u8"
 
@@ -61,6 +62,35 @@ export default function UnlockFreeLesson() {
         </div>
         <div className="mt-8">
           <CourseLink />
+        </div>
+
+        <div
+        className="mt-8 flex p-4 min-h-40 gap-5 bg-amber-100/70 rounded-2xl">
+          <div
+          className="hidden lg:block">
+            <img src="https://cdn-icons-png.flaticon.com/512/7470/7470477.png" alt="png" 
+            className="h-fit w-fit "
+            />
+          </div>
+
+          <div
+          className="flex flex-col gap-5 text-left lg:border-l border-black/20 pl-5 justify-evenly">
+            <p
+            className="relative font-bold text-2xl h-fit">
+              Still Confused About Joining the Course?
+              <div className="absolute -bottom-1 h-1 w-23 bg-amber-300"></div>
+            </p>
+            <p
+            className="max-w-[80%] font-medium opacity-60">
+              Have questions about the course, creating digital products, or selling on Esty? Join our community to clear your doubts, connect, with like-minded learners, and get guidance before making your decision.
+            </p>
+
+            <button
+            onClick={()=> { window.location.href = communityInvite }}
+            className="p-2 bg-black font-semibold text-white cursor-pointer w-fit px-10 rounded-full">
+              Join Our Free Community
+            </button>
+          </div>
         </div>
       </div>
     </main>
