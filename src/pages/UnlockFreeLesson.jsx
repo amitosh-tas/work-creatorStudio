@@ -78,17 +78,27 @@ export default function UnlockFreeLesson() {
             <p
             className="relative font-bold text-2xl h-fit">
               Still Confused About Joining the Course?
-              <div className="absolute -bottom-1 h-1 w-23 bg-amber-300"></div>
+              <span aria-hidden="true" className="absolute left-0 -bottom-1 h-1 w-23 bg-amber-300" />
             </p>
             <p
             className="max-w-[80%] font-medium opacity-60">
-              Have questions about the course, creating digital products, or selling on Esty? Join our community to clear your doubts, connect, with like-minded learners, and get guidance before making your decision.
+              Have questions about creating digital products or selling on Etsy? Join our free community to clear your doubts and connect with like-minded learners.
+            </p>
+            <p>
+              <img
+                src="https://a.slack-edge.com/production-standard-emoji-assets/17.0/google-medium/1f381.png"
+                alt=""
+                width={20}
+                height={20}
+                className="mr-1 inline-block align-text-bottom"
+              />
+              <strong>BONUS: Every month, one lucky community member wins FREE access to our complete course!</strong>
             </p>
 
             <button
             onClick={()=> { window.location.href = communityInvite }}
             className="p-2 bg-black font-semibold text-white cursor-pointer w-fit px-10 rounded-full">
-              Join Our Free Community
+              Join Our Free Community Now!
             </button>
           </div>
         </div>
